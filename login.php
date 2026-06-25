@@ -31,36 +31,59 @@ if(isset($_POST['login']))
 <title>Admin Login</title>
 <style>
 body{
-font-family:Arial;
-background:#f4f4f4;
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#2563eb,#1e3a8a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
 }
 
 .container{
-width:350px;
-margin:100px auto;
-padding:20px;
-background:white;
-border-radius:10px;
-box-shadow:0 0 10px gray;
+    width:400px;
+    padding:35px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:5px;
+}
+
+p{
+    text-align:center;
+    color:#666;
+    margin-top:0;
+    margin-bottom:25px;
 }
 
 input{
-width:100%;
-padding:10px;
-margin:10px 0;
-box-sizing:border-box;
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+    box-sizing:border-box;
 }
 
 button{
-width:100%;
-padding:10px;
-background:#007bff;
-color:white;
-border:none;
-box-sizing:border-box;
-cursor:pointer;
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
 }
 
+button:hover{
+    background:#1d4ed8;
+}
 h2{
 text-align:center;
 }
@@ -76,7 +99,17 @@ text-align:center;
 
 <div class="container">
 
-<h2>Admin Login</h2>
+<h1 style="text-align:center;color:#2563eb;margin-bottom:5px;">
+🎓 SmartCampus
+</h1>
+
+<p style="text-align:center;color:#666;margin-top:0;">
+Learning Management System
+</p>
+
+<h2 style="text-align:center;">
+Admin Login
+</h2>
 
 <p class="error"><?php echo $msg; ?></p>
 

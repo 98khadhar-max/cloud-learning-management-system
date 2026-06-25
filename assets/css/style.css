@@ -1,0 +1,316 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.container{
+    display:flex;
+    align-items:flex-start;
+}
+
+.sidebar{
+    width:270px;
+    background:#0f172a;
+    color:white;
+    padding:20px 0;
+    min-height:calc(100vh - 80px);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:#2563eb;
+}
+
+.content{
+    flex:1;
+    padding:30px;
+}
+
+.header{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    margin-bottom:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    text-align:center;
+}
+
+.card h2{
+    color:#2563eb;
+    font-size:32px;
+}
+
+.table-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.btn{
+    background:#2563eb;
+    color:white;
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.search-box{
+    margin-bottom:15px;
+}
+
+.footer-bar{
+    background:#eef3fb;
+    padding:25px;
+    margin-top:25px;
+    border-top:1px solid #d8e1f0;
+    font-size:16px;
+}
+
+.topbar{
+    background:white;
+    padding:20px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #e5e7eb;
+    margin-bottom:20px;
+}
+
+.logo-header{
+    font-size:32px;
+    font-weight:bold;
+    color:#111827;
+}
+
+.logo-header span{
+    color:#2563eb;
+}
+
+.admin-profile{
+    font-size:24px;
+    font-weight:500;
+}
+
+.icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.student-card{
+    border:2px solid #4f8dfd;
+    background:#f8fbff;
+}
+
+.student-card h2,
+.student-card .icon{
+    color:#2563eb;
+}
+
+.faculty-card{
+    border:2px solid #8fd19e;
+    background:#f6fff7;
+}
+
+.faculty-card h2,
+.faculty-card .icon{
+    color:#16a34a;
+}
+
+.course-card{
+    border:2px solid #ffcc80;
+    background:#fffaf2;
+}
+
+.course-card h2,
+.course-card .icon{
+    color:#f97316;
+}
+
+.enrollment-card{
+    border:2px solid #d8b4fe;
+    background:#fcf8ff;
+}
+
+.enrollment-card h2,
+.enrollment-card .icon{
+    color:#9333ea;
+}
+
+.recent-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.recent-table th{
+    background:#f8fafc;
+    padding:15px;
+    text-align:left;
+    border-bottom:2px solid #e5e7eb;
+}
+
+.recent-table th{
+    background:#f8fafc;
+    color:#111827;
+    padding:15px;
+    text-align:left;
+    border-bottom:2px solid #e5e7eb;
+    font-weight:700;
+}
+
+.table-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 15px rgba(0,0,0,0.08);
+    margin-top:25px;
+}
+
+
+/* Dashboard Table Compact */
+.recent-table th,
+.recent-table td{
+    padding:10px;
+}
+
+.table-box{
+    padding:15px;
+}
+
+/* Blue Campus Text */
+.logo span{
+    color:#2563eb;
+}
+
+/* Reduce Top SmartCampus Bar */
+.topbar{
+    padding:12px 25px !important;
+    min-height:60px !important;
+}
+
+/* Reduce Dashboard Welcome Box */
+.header{
+    padding:15px 20px !important;
+}
+
+.header h1{
+    font-size:28px !important;
+    margin-bottom:5px !important;
+}
+
+.header p{
+    margin:0 !important;
+    font-size:18px !important;
+}
+
+/* Compact Dashboard Header */
+.header{
+    padding:10px 20px !important;
+    margin-bottom:15px !important;
+}
+
+.header h1{
+    margin:0 !important;
+    font-size:24px !important;
+    line-height:1.2 !important;
+}
+
+.header p{
+    margin-top:5px !important;
+    margin-bottom:0 !important;
+    font-size:16px !important;
+}
+
+/* Footer Fix */
+.footer-bar{
+    margin-top:auto;
+    padding:15px 25px;
+    background:#eef3fb;
+    border-top:1px solid #d8e1f0;
+    color:#555;
+    font-size:14px;
+}
+
+/* Push footer to bottom */
+body{
+    min-height:100vh;
+}
+
+.container{
+    min-height:100vh;
+}
+
+.footer-bar{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%; /* same as sidebar width */
+    background: #111a2e;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar{
+    height: 100vh;
+    padding-bottom: 0;
+}
+
+.footer-bar{
+    margin: 0;
+}

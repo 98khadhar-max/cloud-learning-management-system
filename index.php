@@ -14,158 +14,124 @@ if(!isset($_SESSION['admin']))
 <!DOCTYPE html>
 <html>
 <head>
-<title>Cloud Learning Management System</title>
-
-<style>
-
-body{
-    margin:0;
-    font-family:Arial, sans-serif;
-    background:#f4f6f9;
-}
-
-.navbar{
-    background:#007bff;
-    color:white;
-    padding:20px;
-    text-align:center;
-    font-size:28px;
-    font-weight:bold;
-    position:relative;
-}
-
-.subtitle{
-    text-align:center;
-    margin-top:10px;
-    color:#555;
-}
-
-.dashboard{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    margin-top:40px;
-}
-
-.card{
-    width:220px;
-    padding:25px;
-    background:white;
-    border-radius:10px;
-    text-align:center;
-    box-shadow:0px 3px 10px rgba(0,0,0,0.1);
-}
-
-.card h2{
-    color:#007bff;
-    margin:0;
-}
-
-.modules{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    margin-top:50px;
-}
-
-.module{
-    width:220px;
-    padding:25px;
-    background:white;
-    border-radius:10px;
-    text-align:center;
-    text-decoration:none;
-    color:black;
-    box-shadow:0px 3px 10px rgba(0,0,0,0.1);
-    transition:0.3s;
-}
-
-.module:hover{
-    transform:translateY(-5px);
-    background:#007bff;
-    color:white;
-}
-
-.footer{
-    text-align:center;
-    margin-top:60px;
-    padding:20px;
-    color:#777;
-}
-.logout-btn{
-    position:absolute;
-    top:14px;
-    right:20px;
-    background:#dc3545;
-    color:white;
-    padding:7px 10px;
-    text-decoration:none;
-    border-radius:4px;
-    font-size:15px;
-}
-
-</style>
+<title>SmartCampus Dashboard</title>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
+<body>
 
 <body>
 
-<div class="navbar">
-Cloud Learning Management System
-<a href="logout.php" class="logout-btn">Logout</a>
+<div class="container">
+
+<div class="sidebar">
+
+<div class="logo">
+🎓Smart<span style="color:#2563eb;">Campus</span>
 </div>
 
-<div class="subtitle">
-Hosted on AWS EC2 | Cloud Computing & DevOps Internship 2026
+<a href="index.php" style="background:#2563eb;">🏠 Dashboard</a>
+
+<a href="students.php">👨‍🎓 Students</a>
+
+<a href="faculty.php">👨‍🏫 Faculty</a>
+
+<a href="courses.php">📚 Courses</a>
+
+<a href="enrollments.php">📝 Enrollments</a>
+
+<a href="logout.php">🚪 Logout</a>
+
 </div>
 
-<div class="dashboard">
+<div class="content">
 
-<div class="card">
+<div class="topbar">
+
+<div class="logo-header">
+🎓 SmartCampus
+</div>
+
+<div class="admin-profile">
+👤 Admin ▼
+</div>
+
+</div>
+<div class="header">
+<h1>Dashboard</h1>
+<p>Welcome to SmartCampus Admin Panel</p>
+</div>
+
+<div class="cards">
+
+<div class="card student-card">
+<div class="icon">👥</div>
 <h2><?php echo $student_count; ?></h2>
-<p>Total Students</p>
+<p>Students</p>
 </div>
 
-<div class="card">
+<div class="card faculty-card">
+<div class="icon">👤</div>
 <h2><?php echo $faculty_count; ?></h2>
-<p>Total Faculty</p>
+<p>Faculty</p>
 </div>
 
-<div class="card">
+<div class="card course-card">
+<div class="icon">📚</div>
 <h2><?php echo $course_count; ?></h2>
-<p>Total Courses</p>
+<p>Courses</p>
 </div>
-<div class="card">
+
+<div class="card enrollment-card">
+<div class="icon">📋</div>
 <h2>3</h2>
-<p>Total Enrollments</p>
-</div>
-</div>
-
-<div class="modules">
-
-<a class="module" href="students.php">
-<h3>Students</h3>
-<p>Manage Student Records</p>
-</a>
-
-<a class="module" href="faculty.php">
-<h3>Faculty</h3>
-<p>Manage Faculty Records</p>
-</a>
-
-<a class="module" href="courses.php">
-<h3>Courses</h3>
-<p>Course Information</p>
-</a>
-<a href="enrollments.php" style="text-decoration:none;color:black;">
-<div class="card">
-<h2>Enrollments</h2>
-<p>View Student Course Enrollments</p>
-</div>
-</a>
+<p>Enrollments</p>
 </div>
 
-<div class="footer">
-Developed by Shaik Khadar Masthan
+</div>
+
+<div class="table-box">
+
+<h2>Recent Enrollments</h2>
+
+<table class="recent-table">
+
+<tr>
+<th>ID</th>
+<th>Student Name</th>
+<th>Course Name</th>
+<th>Faculty Name</th>
+</tr>
+
+<?php
+
+$result = mysqli_query($conn,
+"SELECT * FROM enrollments ORDER BY id DESC LIMIT 3");
+
+while($row = mysqli_fetch_assoc($result))
+{
+?>
+
+<tr>
+<td><?php echo $row['id']; ?></td>
+<td><?php echo $row['student_name']; ?></td>
+<td><?php echo $row['course_name']; ?></td>
+<td><?php echo $row['faculty_name']; ?></td>
+</tr>
+
+<?php
+}
+?>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bar">
+    © 2026 SmartCampus Learning Management System. All rights reserved.
 </div>
 
 </body>

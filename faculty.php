@@ -1,119 +1,220 @@
 <?php
 include 'config.php';
-$search = "";
 
-if(isset($_GET['search']))
+if(isset($_GET['search']) && $_GET['search']!='')
 {
-    $search = $_GET['search'];
+    $search=$_GET['search'];
 
-    $sql = "SELECT * FROM faculty
-            WHERE faculty_name LIKE '%$search%'";
+    $result=mysqli_query(
+        $conn,
+        "SELECT * FROM faculty
+        WHERE faculty_name LIKE '%$search%'
+        OR email LIKE '%$search%'"
+    );
 }
 else
 {
-    $sql = "SELECT * FROM faculty";
+    $result=mysqli_query(
+        $conn,
+        "SELECT * FROM faculty"
+    );
 }
-
-$result = mysqli_query($conn,$sql);
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-<title>Faculty</title>
+<title>faculty</title>
+<link rel="stylesheet" href="assets/css/style.css">
 
 <style>
-body{
-    font-family:Arial;
+.page-card{
+    background:white;
     padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.page-title h2{
+    margin:0;
+}
+
+.page-title p{
+    color:#666;
+    margin-top:5px;
+}
+
+.add-btn{
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:6px;
 }
 
 table{
-    width:80%;
+    width:100%;
     border-collapse:collapse;
 }
 
-th,td{
-    border:1px solid black;
-    padding:10px;
+th{
+    background:#f3f4f6;
+    color:#111827;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.edit-btn{
+    background:#2563eb;
+    color:white;
+    padding:6px 10px;
+    text-decoration:none;
+    border-radius:4px;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    padding:6px 10px;
+    text-decoration:none;
+    border-radius:4px;
+}
+table{
     text-align:center;
 }
 
 th{
-    background:#007bff;
-    color:white;
+    text-align:center;
+}
+
+td{
+    text-align:center;
 }
 </style>
 
 </head>
 <body>
 
-<div style="margin-bottom:20px;">
+<div class="container">
 
-<a href="index.php" style="background:#007bff;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Dashboard</a>
+<div class="sidebar">
 
-<a href="students.php" style="background:#28a745;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Students</a>
+<div class="logo">
+🎓 Smart<span>Campus</span>
+</div>
 
-<a href="faculty.php" style="background:#17a2b8;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Faculty</a>
+<a href="index.php">🏠 Dashboard</a>
+<a href="students.php">👨‍🎓 Students</a>
 
-<a href="courses.php" style="background:#ffc107;color:black;padding:10px 15px;text-decoration:none;border-radius:5px;">Courses</a>
-
-<a href="enrollments.php" style="background:#6f42c1;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Enrollments</a>
-
-<a href="logout.php" style="background:red;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Logout</a>
+<a href="faculty.php" style="background:#2563eb;">👨‍🏫 Faculty</a>
+<a href="courses.php">📚 Courses</a>
+<a href="enrollments.php">📝 Enrollments</a>
+<a href="logout.php">🚪 Logout</a>
 
 </div>
-<h2>Faculty Records</h2>
-<form method="GET" style="margin-bottom:15px;">
+
+<div class="content">
+
+<div class="topbar">
+
+<div class="logo-header">
+🎓 SmartCampus
+</div>
+
+<div class="admin-profile">
+👤 Admin
+</div>
+
+</div>
+
+<div class="page-card">
+
+<div class="page-header">
+
+<div class="page-title">
+<h2>Faculty</h2>
+<p>Manage faculty records</p>
+</div>
+
+<a href="add_faculty.php" class="add-btn">
++ Add Faculty
+</a>
+
+</div>
+<form method="GET" style="margin-bottom:20px;">
+
 <input type="text"
 name="search"
 placeholder="Search faculty..."
-value="<?php echo $search; ?>"
-style="padding:8px;">
+value="<?php echo isset($_GET['search']) ? $_GET['search'] : ''; ?>"
+style="padding:10px;width:250px;border:1px solid #ccc;border-radius:6px;">
 
 <button type="submit"
-style="padding:8px;background:blue;color:white;border:none;">
+style="background:#2563eb;color:white;border:none;padding:10px 15px;border-radius:6px;">
 Search
 </button>
-</form>
-<a href="add_faculty.php"
-style="background:green;color:white;padding:10px 20px;text-decoration:none;border-radius:5px;margin-bottom:15px;
-display:inline-block;">
-Add Faculty
-</a>
 
+</form>
 <table>
+
 <tr>
 <th>ID</th>
 <th>Name</th>
 <th>Email</th>
-<th>Action</th>
+<th>Actions</th>
 </tr>
 
-<?php
-while($row=mysqli_fetch_assoc($result))
-{
-?>
+<?php while($row=mysqli_fetch_assoc($result)) { ?>
+
 <tr>
-<td><?php echo $row['id']; ?></td>
-<td><?php echo $row['faculty_name']; ?></td>
-<td><?php echo $row['email']; ?></td>
-<td>
-<a href="edit_faculty.php?id=<?php echo $row['id']; ?>" style="background:blue;color:white;padding:5px 10px;text-decoration:none;border-radius:4px;">Edit</a>
 
-<a href="delete_faculty.php?id=<?php echo $row['id']; ?>"
-style="background:red;color:white;padding:5px 10px;text-decoration:none;border-radius:4px;"
-onclick="return confirm('Delete this faculty?')">
-Delete
+<td><?php echo $row['id']; ?></td>
+
+<td><?php echo $row['faculty_name']; ?></td>
+
+<td><?php echo $row['email']; ?></td>
+
+<td>
+
+<a class="edit-btn"
+href="edit_faculty.php?id=<?php echo $row['id']; ?>">
+✏ Edit
 </a>
+
+<a class="delete-btn"
+href="delete_faculty.php?id=<?php echo $row['id']; ?>"
+onclick="return confirm('Delete this faculty?')">
+🗑 Delete
+</a>
+
 </td>
+
 </tr>
-<?php
-}
-?>
+
+<?php } ?>
 
 </table>
 
+</div>
+
+<div class="footer-bar">
+© 2026 SmartCampus Learning Management System. All rights reserved.
+</div>
+
+</div>
+
+</div>
+
 </body>
 </html>
-
